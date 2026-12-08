@@ -11,3 +11,21 @@ section { background: var(--card); border-radius: 12px; padding: 4px 20px 16px; 
 a { color: var(--accent); font-weight: 700; }
 .muted { color: var(--muted); font-size: .9rem; }
 nav { margin-top: 12px; display: flex; gap: 16px; flex-wrap: wrap; }
+
+/* 利用規約（terms.html）の段のそろえ方。アプリの規約の画面（TermsView）と同じ形にする（2026-12-08 利用者の指摘）:
+   - 番号（1. や (1) や ・）は左の欄に出し、文の頭をそろえる。左端に置くのは見出し（第◯条）だけ
+   - 番号の無い文も、番号の付いた文の頭にそろえる（条によって番号があったり無かったりしても、文の始まる位置がそろうように）
+   - 1 段下げるときは、ちょうど上の段の文の頭まで下げる */
+.terms { --mark: 2em; }
+.terms p { padding-left: var(--mark); }
+.terms ol { padding-left: var(--mark); margin: 0; }
+.terms li { margin: 4px 0; }
+/* (1)(2) の段: 番号は文の中に書いてあるので、点は出さず、番号を左の欄にぶら下げる */
+.terms ul.plain { list-style: none; padding-left: 0; margin: 4px 0 0; }
+.terms ul.plain > li { padding-left: var(--mark); text-indent: calc(-1 * var(--mark)); }
+/* (1)(2) の番号は決まった幅の欄に入れる（後ろの文の頭を、折り返した 2 行目の頭とそろえるため） */
+.terms .mark { display: inline-block; width: var(--mark); text-indent: 0; }
+/* ・の段: 「・」が (1) の文の頭の真下に来るようにし、文は「・」の右でそろえる（アプリの画面と同じ「・」を使う） */
+.terms ul.plain ul { list-style: none; text-indent: 0; padding-left: 0; margin: 0; }
+.terms ul.plain ul > li { padding-left: 1em; text-indent: -1em; }
+.terms ul.plain ul > li::before { content: "・"; }
