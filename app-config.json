@@ -3,6 +3,10 @@
     "minimumVersion": "1.0",
     "latestVersion": "1.0.4"
   },
+  "android": {
+    "minimumVersion": "1.0",
+    "latestVersion": "1.0.5"
+  },
   "seasons": {
     "starts": [
       { "name": "M-1", "start": "2026-04-08T09:00:00+09:00" },
