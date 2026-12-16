@@ -1,7 +1,7 @@
 {
   "ios": {
     "minimumVersion": "1.0",
-    "latestVersion": "1.0.6"
+    "latestVersion": "1.0.7"
   },
   "android": {
     "minimumVersion": "1.0",
